@@ -1,0 +1,12 @@
+/**
+ * Het beheer gebruikt de hele breedte: het nieuws van de stad staat hier niet naast.
+ *
+ * @author Ferhat Remory
+ * @link   https://steirk.be
+ */
+
+@media (min-width: 1280px) {
+  div:has(> main .beheer) { grid-template-columns: minmax(0, 1fr); }
+  div:has(> main .beheer) > aside { display: none; }
+  div:has(> main .beheer) > footer { grid-column: auto; }
+}

@@ -1,0 +1,129 @@
+-- Basis: accounts, spelers, steden, huizen, misdaden en gebeurtenissen.
+
+CREATE TABLE cities (
+  id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(60) NOT NULL UNIQUE,
+  description VARCHAR(255) NOT NULL,
+  min_level SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  travel_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE houses (
+  id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(60) NOT NULL UNIQUE,
+  price BIGINT UNSIGNED NOT NULL,
+  will_max INT UNSIGNED NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(20) NOT NULL UNIQUE,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('npc', 'member', 'assistant', 'secretary', 'admin') NOT NULL DEFAULT 'member',
+  gender ENUM('male', 'female') NOT NULL DEFAULT 'male',
+  last_ip VARCHAR(45) NOT NULL DEFAULT '',
+  last_login_at DATETIME NULL,
+  last_seen_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  KEY users_last_seen (last_seen_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE players (
+  user_id INT UNSIGNED PRIMARY KEY,
+  city_id SMALLINT UNSIGNED NOT NULL,
+  house_id SMALLINT UNSIGNED NOT NULL,
+  level SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  xp BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  crime_xp INT UNSIGNED NOT NULL DEFAULT 0,
+  cash BIGINT UNSIGNED NOT NULL DEFAULT 100,
+  bank BIGINT UNSIGNED NULL,
+  crystals INT UNSIGNED NOT NULL DEFAULT 0,
+  energy INT UNSIGNED NOT NULL DEFAULT 12,
+  energy_max INT UNSIGNED NOT NULL DEFAULT 12,
+  will INT UNSIGNED NOT NULL DEFAULT 100,
+  will_max INT UNSIGNED NOT NULL DEFAULT 100,
+  brave INT UNSIGNED NOT NULL DEFAULT 5,
+  brave_max INT UNSIGNED NOT NULL DEFAULT 5,
+  health INT UNSIGNED NOT NULL DEFAULT 100,
+  health_max INT UNSIGNED NOT NULL DEFAULT 100,
+  strength DECIMAL(16,4) NOT NULL DEFAULT 10,
+  agility DECIMAL(16,4) NOT NULL DEFAULT 10,
+  guard_skill DECIMAL(16,4) NOT NULL DEFAULT 10,
+  labour DECIMAL(16,4) NOT NULL DEFAULT 10,
+  iq DECIMAL(16,4) NOT NULL DEFAULT 10,
+  rob_skill DECIMAL(16,4) NOT NULL DEFAULT 5,
+  vip_until DATETIME NULL,
+  jail_until DATETIME NULL,
+  jail_reason VARCHAR(255) NOT NULL DEFAULT '',
+  hospital_until DATETIME NULL,
+  hospital_reason VARCHAR(255) NOT NULL DEFAULT '',
+  regen_at DATETIME NOT NULL,
+  notepad TEXT NULL,
+  CONSTRAINT players_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT players_city FOREIGN KEY (city_id) REFERENCES cities (id),
+  CONSTRAINT players_house FOREIGN KEY (house_id) REFERENCES houses (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE crime_groups (
+  id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(60) NOT NULL,
+  icon VARCHAR(40) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE crimes (
+  id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  group_id SMALLINT UNSIGNED NOT NULL,
+  name VARCHAR(60) NOT NULL,
+  description VARCHAR(255) NOT NULL,
+  success_text VARCHAR(255) NOT NULL,
+  fail_text VARCHAR(255) NOT NULL,
+  jail_text VARCHAR(255) NOT NULL,
+  brave_cost INT UNSIGNED NOT NULL,
+  will_factor DECIMAL(8,5) NOT NULL,
+  level_divisor DECIMAL(8,2) NOT NULL,
+  cash_reward BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  loot VARCHAR(60) NULL,
+  jail_minutes INT UNSIGNED NOT NULL,
+  crime_xp INT UNSIGNED NOT NULL,
+  CONSTRAINT crimes_group FOREIGN KEY (group_id) REFERENCES crime_groups (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE crime_attempts (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  crime_id SMALLINT UNSIGNED NOT NULL,
+  outcome ENUM('success', 'failed', 'jailed') NOT NULL,
+  cash BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL,
+  KEY crime_attempts_user (user_id, created_at),
+  CONSTRAINT crime_attempts_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT crime_attempts_crime_fk FOREIGN KEY (crime_id) REFERENCES crimes (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE loot (
+  user_id INT UNSIGNED NOT NULL,
+  name VARCHAR(60) NOT NULL,
+  quantity INT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (user_id, name),
+  CONSTRAINT loot_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE player_events (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  icon VARCHAR(40) NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  read_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  KEY player_events_user (user_id, created_at),
+  CONSTRAINT player_events_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE login_attempts (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ip VARCHAR(45) NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY login_attempts_ip (ip, created_at)
+) ENGINE=InnoDB;

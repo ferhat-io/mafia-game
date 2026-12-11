@@ -1,0 +1,4 @@
+# Hier staan alleen foto's: nooit iets uitvoeren.
+<FilesMatch "(?i)\.(php|phtml|phar|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>

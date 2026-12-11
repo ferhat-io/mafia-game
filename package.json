@@ -1,0 +1,13 @@
+{
+  "name": "mafia-game-php",
+  "private": true,
+  "scripts": {
+    "build": "php bin/build-icons.php && tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --minify",
+    "watch": "tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "lucide-static": "0.544.0",
+    "tailwindcss": "4.3.3"
+  }
+}

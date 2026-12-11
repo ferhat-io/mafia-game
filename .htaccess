@@ -1,0 +1,8 @@
+# Voor hosting waar je de webmap niet kan kiezen: alles gaat naar public.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>

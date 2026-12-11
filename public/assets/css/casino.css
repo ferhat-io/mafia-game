@@ -1,0 +1,44 @@
+/**
+ * Beweging in het casino: rollen, wiel, kaarten en dozen.
+ *
+ * @author Ferhat Remory
+ * @link   https://steirk.be
+ */
+
+.rollen { --cel: 4rem; }
+@media (min-width: 640px) { .rollen { --cel: 5rem; } }
+
+.rol { position: relative; height: calc(var(--cel) * 3); overflow: hidden; background: linear-gradient(#000, #2a2a2a 50%, #000); }
+.rol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .85), transparent 38% 62%, rgb(0 0 0 / .85)); }
+.rol-band { transform: translateY(calc((var(--n) - 3) * var(--cel) * -1)); animation: rollen var(--tijd, 1s) cubic-bezier(.15, .75, .25, 1.03) backwards; }
+.rol-band > span { display: grid; place-items: center; height: var(--cel); }
+.rol-stil .rol-band { animation: none; }
+@keyframes rollen { from { transform: translateY(0); } }
+
+/* De winnende rij. */
+.winlijn { position: absolute; inset-inline: 0; top: 50%; height: var(--cel); translate: 0 -50%; border-block: 2px solid var(--color-gold); opacity: .55; pointer-events: none; }
+
+.uitslag { animation: opkomen .35s ease-out var(--wacht, 0s) backwards; }
+@keyframes opkomen { from { opacity: 0; transform: translateY(8px); } }
+
+.winst { animation: gloeien 1s ease-in-out var(--wacht, 0s) 3; }
+@keyframes gloeien { 50% { box-shadow: 0 0 0 2px var(--color-gold), 0 0 40px rgb(226 178 76 / .55); } }
+
+/* Terwijl het antwoord onderweg is. */
+#scherm.draait .rol-band { animation: door .25s linear infinite; }
+@keyframes door { from { transform: translateY(0); } to { transform: translateY(calc(var(--cel) * -4)); } }
+#scherm.draait .uitslag { opacity: 0; animation: none; }
+
+.wiel { transform: rotate(var(--hoek)); transform-origin: center; transform-box: fill-box; animation: wiel 3.4s cubic-bezier(.12, .72, .12, 1) backwards; }
+.wiel-stil { animation: none; }
+@keyframes wiel { from { transform: rotate(calc(var(--hoek) - 1980deg)); } }
+
+.speelkaart { animation: delen .3s ease-out var(--wacht, 0s) backwards; }
+@keyframes delen { from { opacity: 0; transform: translate(40px, -30px) rotate(12deg); } }
+
+.doos-open { animation: doos .9s ease-in-out backwards; }
+@keyframes doos { 0%, 60% { transform: none; } 10%, 30%, 50% { transform: rotate(-7deg); } 20%, 40% { transform: rotate(7deg); } 80% { transform: scale(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rol-band, .uitslag, .winst, .wiel, .speelkaart, .doos-open, #scherm.draait .rol-band { animation: none; }
+}
