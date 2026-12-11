@@ -95,9 +95,10 @@ final class Installer
 
         $host = preg_replace('/[^a-z0-9.:-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
         $local = preg_match('/^(localhost|127\.0\.0\.1)(:|$)/', $host) === 1;
+        $https = !in_array(strtolower($_SERVER['HTTPS'] ?? ''), ['', 'off'], true) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
         $config = [
             'debug' => false,
-            'site_url' => (($_SERVER['HTTPS'] ?? '') === 'on' ? 'https://' : 'http://') . $host,
+            'site_url' => ($https ? 'https://' : 'http://') . $host,
             'mail_driver' => $local ? 'log' : 'mail',
             'mail_from' => 'noreply@' . preg_replace('/^www\.|:\d+$/', '', $host),
             'db' => $db,

@@ -26,22 +26,60 @@ Alles werkt op gsm en computer.
 - PHP **8.5** of nieuwer, met `pdo_mysql`, `mbstring` en `gd`
 - Een recente MySQL of MariaDB (getest met MySQL 26 en MariaDB 12)
 
-## Installeren op je hosting
+## Live zetten
 
-1. Download dit project (groene knop **Code**, dan **Download ZIP**) en zet alles op je hosting.
-2. Laat je domein naar de map `public` wijzen. Kan dat niet bij jouw hosting? Geen probleem, dan stuurt `.htaccess` alles vanzelf door.
-3. Maak in het paneel van je hosting een lege databank.
-4. Open je site. Je vult de databank en je eigen account in, en je kan spelen.
+Je hebt een eigen domein of subdomein nodig. Een submap, zoals `jouwsite.nl/spel`, werkt niet.
 
-Jij bent meteen beheerder. Het beheer staat in het menu onder **Alles**.
+1. **Zet je hosting klaar.** Kies in het paneel PHP 8.5 en zet SSL (https) aan.
+2. **Maak een lege databank** en noteer de naam, de gebruiker en het wachtwoord.
+3. **Upload het spel.** Download de ZIP (groene knop **Code**), pak hem uit en zet alles wat *in* de map `mafia-game-main` staat in de map van je domein, meestal `public_html`. Neem ook het verborgen bestand `.htaccess` mee.
+4. **Open je site.** Vul je databank en je eigen account in. Het spel maakt alles zelf aan en jij bent meteen beheerder.
+5. **Zet een cronjob** die elke minuut loopt. Zonder cronjob werkt het ook, maar dan lopen loon, rente en bendemisdaden alleen als er bezoekers zijn.
 
-### Taken op de achtergrond
+   ```
+   * * * * * php /pad/naar/je/spel/bin/cron.php
+   ```
 
-Loon, rente en bendemisdaden lopen vanzelf mee met de bezoekers. Op een druk spel zet je beter een echte cronjob, elke minuut:
+Het beheer vind je in het spel onder **Alles**, helemaal onderaan.
 
+### Voor je spelers uitnodigt
+
+- Geef je spel een naam: **Beheer**, **Instellingen**, **Het spel**.
+- Probeer **Wachtwoord vergeten** uit. Komt er geen mail, kijk dan `mail_from` na in `config/local.php`: dat adres moet bij jouw domein horen.
+- Lees de spelregels na en pas ze aan in `views/pages/gemeenschap/regels.php`.
+- Zet een privacyverklaring op je site. Het spel bewaart e-mailadressen en IP-adressen.
+- Maak regelmatig een kopie van je databank.
+
+### Lukt het niet?
+
+| Wat je ziet | Wat je doet |
+|---|---|
+| "Dit spel heeft PHP 8.5 nodig" | Kies een nieuwere PHP-versie in het paneel van je hosting |
+| "Bijna klaar", of de voorpagina werkt en de rest geeft 404 | `.htaccess` ontbreekt, in de hoofdmap of in de map `public`: upload ook de verborgen bestanden |
+| "Geen verbinding met de databank" | Kijk naam en wachtwoord na; de server is bijna altijd `localhost` |
+| "Je server is nog niet klaar" | De pagina zegt zelf wat er ontbreekt |
+| "Er ging iets mis" | De fout staat in `storage/logs/php.log` |
+
+### Eigen server met nginx
+
+Nginx leest geen `.htaccess`. Gebruik dan dit:
+
+```nginx
+root /pad/naar/je/spel/public;
+index index.php;
+
+location / { try_files $uri /index.php$is_args$args; }
+location ^~ /uploads/ { try_files $uri =404; }
+location ~ \.php$ {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+}
 ```
-* * * * * php /pad/naar/het/spel/bin/cron.php
-```
+
+### Een nieuwere versie
+
+Maak eerst een kopie van je databank. Zet dan de nieuwe bestanden over de oude, maar laat `config/local.php` en `public/uploads` staan. Draai daarna één keer `php bin/migrate.php`, via SSH of een eenmalige cronjob.
 
 ## Op je eigen computer
 
@@ -69,8 +107,6 @@ Laat het venster open zolang je speelt. Wil je wat medespelers in je testspel, d
 ## Goed om te weten
 
 - VIP heeft nog geen echte betaling. De plek om een betaaldienst aan te sluiten is `Vip::deliver()` in `app/Game/Vip.php`.
-- Maak regelmatig een kopie van je databank.
-- Een bijgewerkte versie? Zet de bestanden over de oude en draai `php bin/migrate.php`.
 
 ## Licentie
 
