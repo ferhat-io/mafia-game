@@ -45,13 +45,19 @@ Loon, rente en bendemisdaden lopen vanzelf mee met de bezoekers. Op een druk spe
 
 ## Op je eigen computer
 
-```bash
-git clone https://github.com/ferhat-io/mafia-game.git
-cd mafia-game
-./bin/serve.sh
-```
+Je hebt PHP 8.5 en een lege databank nodig.
 
-Open het adres dat je te zien krijgt en volg de installatie. Wil je wat leven in je testspel, draai dan `php bin/seed-demo.php`.
+1. Download dit project en pak het uit.
+2. Open een terminal (Windows: opdrachtprompt) in die map en start het spel:
+
+   ```bash
+   php -S localhost:8398 -t public bin/dev-router.php
+   ```
+
+3. Open **http://localhost:8398** in je browser.
+4. Vul je databank en je eigen account in. Klaar, je kan spelen.
+
+Laat het venster open zolang je speelt. Wil je wat medespelers in je testspel, draai dan `php bin/seed-demo.php`.
 
 ## Aanpassen
 
