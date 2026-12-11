@@ -108,6 +108,10 @@ Laat het venster open zolang je speelt. Wil je wat medespelers in je testspel, d
 
 - VIP heeft nog geen echte betaling. De plek om een betaaldienst aan te sluiten is `Vip::deliver()` in `app/Game/Vip.php`.
 
+## Blij mee?
+
+Geef dit project dan een ster ⭐, rechts bovenaan op GitHub. Zo vinden anderen het ook.
+
 ## Licentie
 
 [MIT](LICENSE): je mag alles, zolang de licentietekst erbij blijft. De lettertypes en iconen hebben hun eigen vrije licentie, zie [docs/licenties.md](docs/licenties.md).
