@@ -51,7 +51,7 @@ cd mafia-game
 ./bin/serve.sh
 ```
 
-Open http://127.0.0.1:8398 en volg de installatie. Wil je wat leven in je testspel, draai dan `php bin/seed-demo.php`.
+Open het adres dat je te zien krijgt en volg de installatie. Wil je wat leven in je testspel, draai dan `php bin/seed-demo.php`.
 
 ## Aanpassen
 
