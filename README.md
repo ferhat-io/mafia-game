@@ -112,6 +112,8 @@ Laat het venster open zolang je speelt. Wil je wat medespelers in je testspel, d
 
 Geef dit project dan een ster ⭐, rechts bovenaan op GitHub. Zo vinden anderen het ook.
 
+Onderaan het spel staat een kleine vermelding naar [ferhat.io](https://ferhat.io). Je mag ze weghalen, maar laat je ze staan, dan stel ik dat erg op prijs.
+
 ## Licentie
 
 [MIT](LICENSE): je mag alles, zolang de licentietekst erbij blijft. De lettertypes en iconen hebben hun eigen vrije licentie, zie [docs/licenties.md](docs/licenties.md).
